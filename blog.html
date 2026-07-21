@@ -42,44 +42,20 @@
         <p>用文字梳理知识，也记录在南开园里的成长。</p>
       </section>
 
-      <div class="container">
-        <article class="article reveal" id="bfs-dfs">
-          <div class="article-tag"><span>数据结构</span><time datetime="2026-07-18">2026.07.18</time></div>
-          <h2>从零理解图的遍历：BFS 与 DFS</h2>
-          <p>图的遍历看起来只是“访问每个节点”，但两种不同的访问顺序，恰好对应了两种非常重要的思考方式。</p>
-          <h3>广度优先搜索</h3>
-          <p>BFS 使用队列，从起点开始一层一层向外扩展。它天然适合解决无权图的最短路径、层级关系与连通性问题，时间复杂度为 <code>O(V + E)</code>。</p>
-          <h3>深度优先搜索</h3>
-          <p>DFS 使用递归或栈，沿一条路径尽可能深入，再回溯寻找其他分支。拓扑排序、环检测和连通分量都离不开它。</p>
-          <h3>我的理解</h3>
-          <p>BFS 像是在地图上不断扩大搜索半径，DFS 则像走迷宫：一条路走到底，不通就退回来。记住这个直觉，比死记模板更有用。</p>
-          <a class="article-back" href="#top">返回顶部 ↑</a>
-        </article>
-
-        <article class="article reveal" id="study-method">
-          <div class="article-tag"><span>学习笔记</span><time datetime="2026-06-24">2026.06.24</time></div>
-          <h2>我的计算机专业课程学习方法</h2>
-          <p>计算机课程常常同时包含概念、数学和编程。只听懂一遍远远不够，我更习惯把学习拆成三个环节。</p>
-          <h3>先建立知识地图</h3>
-          <p>开始一章之前先浏览目录，弄清楚核心问题、关键概念以及它们之间的联系，再进入细节。</p>
-          <h3>用代码验证理解</h3>
-          <p>算法和系统知识只有真正运行起来，才会暴露理解中的空白。尽量自己写一个最小实现，并为边界情况准备测试。</p>
-          <h3>通过输出整理</h3>
-          <p>课程结束后写一篇短笔记：它解决什么问题、如何工作、容易错在哪里。能够清楚解释，才算真正掌握。</p>
-          <a class="article-back" href="#top">返回顶部 ↑</a>
-        </article>
-
-        <article class="article reveal" id="nankai-life">
-          <div class="article-tag"><span>校园生活</span><time datetime="2026-05-10">2026.05.10</time></div>
-          <h2>在南开园学习与生活的这一年</h2>
-          <p>大学生活不只由课程表组成。图书馆里专注的下午、和同学讨论问题的晚上，以及校园中不断变化的四季，共同构成了成长。</p>
-          <h3>保持自己的节奏</h3>
-          <p>面对很多可能性，最重要的是知道自己为什么出发。不必追赶所有机会，但要认真对待每一次主动选择。</p>
-          <h3>留下真实的记录</h3>
-          <p>写博客并不是为了给出标准答案，而是保留当下的理解。未来回头看时，也能看见自己走过的路。</p>
-          <a class="article-back" href="#top">返回顶部 ↑</a>
-        </article>
-      </div>
+      <ul class="post-list container">
+        <li class="reveal"><a href="posts/bfs-dfs.html">
+          <div class="post-meta"><span>数据结构</span><time datetime="2026-07-18">2026.07.18</time></div>
+          <h3>从零理解图的遍历：BFS 与 DFS</h3>
+        </a></li>
+        <li class="reveal"><a href="posts/study-method.html">
+          <div class="post-meta"><span>学习笔记</span><time datetime="2026-06-24">2026.06.24</time></div>
+          <h3>我的计算机专业课程学习方法</h3>
+        </a></li>
+        <li class="reveal"><a href="posts/nankai-life.html">
+          <div class="post-meta"><span>校园生活</span><time datetime="2026-05-10">2026.05.10</time></div>
+          <h3>在南开园学习与生活的这一年</h3>
+        </a></li>
+      </ul>
     </main>
 
     <footer class="site-footer">

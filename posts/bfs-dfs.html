@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="从零理解图的遍历：BFS 与 DFS——数据结构学习笔记。" />
+    <meta name="theme-color" content="#f7f5f0" />
+    <title>从零理解图的遍历：BFS 与 DFS · Jiaquan Fu</title>
+    <link rel="icon" href="../photo/littlepic.jpg" type="image/jpeg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../styles.css" />
+    <script src="../script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <header class="site-header scrolled" id="top">
+      <nav class="nav container" aria-label="导航">
+        <a class="logo" href="../index.html">Jiaquan Fu</a>
+        <div class="nav-links" id="nav-links">
+          <a href="../index.html#profile">简介</a>
+          <a href="../index.html#projects">Projects</a>
+          <a href="../index.html#resume">Education &amp; Experience</a>
+          <a href="../blog.html">Posts &amp; Notes</a>
+        </div>
+        <button class="icon-button theme-toggle" type="button" aria-label="切换深浅色主题" title="切换主题">
+          <span class="sun" aria-hidden="true">☀</span>
+          <span class="moon" aria-hidden="true">☾</span>
+        </button>
+        <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="打开菜单">
+          <span></span><span></span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="blog-page" id="main">
+      <article class="container post reveal">
+        <a class="post-back-link" href="../blog.html">← 返回 Posts &amp; Notes</a>
+        <div class="article-tag"><span>数据结构</span><time datetime="2026-07-18">2026.07.18</time></div>
+        <h1>从零理解图的遍历：BFS 与 DFS</h1>
+        <p>图的遍历看起来只是“访问每个节点”，但两种不同的访问顺序，恰好对应了两种非常重要的思考方式。</p>
+        <h2>广度优先搜索</h2>
+        <p>BFS 使用队列，从起点开始一层一层向外扩展。它天然适合解决无权图的最短路径、层级关系与连通性问题，时间复杂度为 <code>O(V + E)</code>。</p>
+        <h2>深度优先搜索</h2>
+        <p>DFS 使用递归或栈，沿一条路径尽可能深入，再回溯寻找其他分支。拓扑排序、环检测和连通分量都离不开它。</p>
+        <h2>我的理解</h2>
+        <p>BFS 像是在地图上不断扩大搜索半径，DFS 则像走迷宫：一条路走到底，不通就退回来。记住这个直觉，比死记模板更有用。</p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="foot-links">
+          <a href="../index.html">主页</a>
+          <a href="../blog.html">Posts &amp; Notes</a>
+          <a href="https://github.com/LoveGump" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+        <p>© <span id="year"></span> Jiaquan Fu · 南开大学</p>
+      </div>
+    </footer>
+  </body>
+</html>

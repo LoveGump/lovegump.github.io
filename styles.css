@@ -166,6 +166,16 @@ h1, h2, h3 { letter-spacing: -.02em; }
 .article code { padding: 2px 6px; background: var(--purple-tint); border-radius: 6px; color: var(--purple); font-size: .9em; }
 .article-back { display: inline-block; margin-top: 18px; font-size: 14px; font-weight: 600; color: var(--purple); }
 
+/* Single post page */
+.post { max-width: 720px; }
+.post-back-link { display: inline-block; margin-bottom: 24px; font-size: 14px; font-weight: 600; color: var(--muted); transition: color .2s; }
+.post-back-link:hover { color: var(--purple); }
+.post .article-tag { margin-bottom: 14px; }
+.post h1 { margin: 0 0 20px; font-size: clamp(28px, 5vw, 40px); line-height: 1.2; }
+.post h2 { margin: 30px 0 8px; font-size: 20px; }
+.post p { margin: 0 0 12px; color: var(--muted); font-size: 16px; line-height: 1.75; }
+.post code { padding: 2px 6px; background: var(--purple-tint); border-radius: 6px; color: var(--ink); font-size: .9em; }
+
 /* Responsive */
 @media (max-width: 720px) {
   .menu-toggle { display: grid; }
