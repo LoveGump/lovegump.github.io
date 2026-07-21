@@ -4,12 +4,12 @@ const themeToggle = document.querySelector('.theme-toggle');
 const menuToggle = document.querySelector('.menu-toggle');
 const navLinks = document.querySelector('.nav-links');
 
+// Theme
 const savedTheme = localStorage.getItem('theme');
 const preferredDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 if (savedTheme === 'dark' || (!savedTheme && preferredDark)) {
   root.dataset.theme = 'dark';
 }
-
 themeToggle.addEventListener('click', () => {
   const isDark = root.dataset.theme === 'dark';
   if (isDark) delete root.dataset.theme;
@@ -17,25 +17,29 @@ themeToggle.addEventListener('click', () => {
   localStorage.setItem('theme', isDark ? 'light' : 'dark');
 });
 
-menuToggle.addEventListener('click', () => {
-  const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
-  menuToggle.setAttribute('aria-expanded', String(!isOpen));
-  menuToggle.setAttribute('aria-label', isOpen ? '打开菜单' : '关闭菜单');
-  navLinks.classList.toggle('open', !isOpen);
-});
-
-navLinks.querySelectorAll('a').forEach((link) => {
-  link.addEventListener('click', () => {
-    menuToggle.setAttribute('aria-expanded', 'false');
-    menuToggle.setAttribute('aria-label', '打开菜单');
-    navLinks.classList.remove('open');
+// Mobile menu
+if (menuToggle) {
+  menuToggle.addEventListener('click', () => {
+    const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+    menuToggle.setAttribute('aria-expanded', String(!isOpen));
+    menuToggle.setAttribute('aria-label', isOpen ? '打开菜单' : '关闭菜单');
+    navLinks.classList.toggle('open', !isOpen);
   });
-});
+  navLinks.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', '打开菜单');
+      navLinks.classList.remove('open');
+    });
+  });
+}
 
+// Header shadow on scroll
 window.addEventListener('scroll', () => {
   header.classList.toggle('scrolled', window.scrollY > 18);
 }, { passive: true });
 
+// Reveal on scroll
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (entry.isIntersecting) {
@@ -44,20 +48,6 @@ const revealObserver = new IntersectionObserver((entries) => {
     }
   });
 }, { threshold: 0.12 });
-
-document.querySelectorAll('.reveal').forEach((element) => revealObserver.observe(element));
-
-document.querySelectorAll('.filter').forEach((button) => {
-  button.addEventListener('click', () => {
-    document.querySelector('.filter.active')?.classList.remove('active');
-    button.classList.add('active');
-    const selected = button.dataset.filter;
-
-    document.querySelectorAll('.project-card').forEach((card) => {
-      const matches = selected === 'all' || card.dataset.category.split(' ').includes(selected);
-      card.classList.toggle('hidden', !matches);
-    });
-  });
-});
+document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
 
 document.querySelector('#year').textContent = new Date().getFullYear();

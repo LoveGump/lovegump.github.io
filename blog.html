@@ -3,90 +3,93 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Lovegump 的个人博客——计算机学习笔记、项目记录与校园生活。" />
-    <meta name="theme-color" content="#5b2b82" />
-    <title>个人博客 · Lovegump</title>
+    <meta name="description" content="Jiaquan Fu (LoveGump) 的 Posts & Notes——计算机学习笔记、项目记录与校园生活。" />
+    <meta name="theme-color" content="#f7f5f0" />
+    <title>Posts &amp; Notes · LoveGump</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
     <script src="script.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">跳到主要内容</a>
+
     <header class="site-header scrolled" id="top">
       <nav class="nav container" aria-label="博客导航">
-        <a class="logo" href="index.html" aria-label="返回个人主页">LG<span>·</span></a>
+        <a class="logo" href="index.html">Jiaquan Fu</a>
         <div class="nav-links" id="nav-links">
+          <a href="index.html#profile">简介</a>
+          <a href="index.html#projects">Projects</a>
+          <a href="index.html#resume">Education &amp; Experience</a>
           <a href="index.html">主页</a>
-          <a href="#bfs-dfs">技术</a>
-          <a href="#study-method">学习</a>
-          <a href="#nankai-life">生活</a>
         </div>
-        <div class="nav-actions">
-          <button class="icon-button theme-toggle" type="button" aria-label="切换深浅色主题" title="切换主题"><span class="sun" aria-hidden="true">☀</span><span class="moon" aria-hidden="true">☾</span></button>
-          <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="打开菜单"><span></span><span></span></button>
-        </div>
+        <button class="icon-button theme-toggle" type="button" aria-label="切换深浅色主题" title="切换主题">
+          <span class="sun" aria-hidden="true">☀</span>
+          <span class="moon" aria-hidden="true">☾</span>
+        </button>
+        <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="打开菜单">
+          <span></span><span></span>
+        </button>
       </nav>
     </header>
 
     <main class="blog-page" id="main">
-      <section class="container blog-page-hero reveal">
-        <p class="eyebrow"><span class="status-dot"></span>Lovegump's Blog</p>
-        <h1>学习、代码<br />与生活。</h1>
-        <p>用文字梳理知识，也记录在南开园里的成长。这里的示例文章可以直接替换成你的真实内容。</p>
+      <section class="container blog-hero reveal">
+        <p class="eyebrow">Posts &amp; Notes</p>
+        <h1>学习、代码与生活</h1>
+        <p>用文字梳理知识，也记录在南开园里的成长。</p>
       </section>
 
-      <div class="container article-list">
+      <div class="container">
         <article class="article reveal" id="bfs-dfs">
-          <aside class="article-side"><span>数据结构</span><time datetime="2026-07-18">2026.07.18</time><br />8 分钟阅读</aside>
-          <div class="article-body">
-            <h2>从零理解图的遍历：BFS 与 DFS</h2>
-            <p>图的遍历看起来只是“访问每个节点”，但两种不同的访问顺序，恰好对应了两种非常重要的思考方式。</p>
-            <h3>广度优先搜索</h3>
-            <p>BFS 使用队列，从起点开始一层一层向外扩展。它天然适合解决无权图的最短路径、层级关系与连通性问题，时间复杂度为 <code>O(V + E)</code>。</p>
-            <h3>深度优先搜索</h3>
-            <p>DFS 使用递归或栈，沿一条路径尽可能深入，再回溯寻找其他分支。拓扑排序、环检测和连通分量都离不开它。</p>
-            <h3>我的理解</h3>
-            <p>BFS 像是在地图上不断扩大搜索半径，DFS 则像走迷宫：一条路走到底，不通就退回来。记住这个直觉，比死记模板更有用。</p>
-            <a class="article-back" href="#top">返回顶部 ↑</a>
-          </div>
+          <div class="article-tag"><span>数据结构</span><time datetime="2026-07-18">2026.07.18</time></div>
+          <h2>从零理解图的遍历：BFS 与 DFS</h2>
+          <p>图的遍历看起来只是“访问每个节点”，但两种不同的访问顺序，恰好对应了两种非常重要的思考方式。</p>
+          <h3>广度优先搜索</h3>
+          <p>BFS 使用队列，从起点开始一层一层向外扩展。它天然适合解决无权图的最短路径、层级关系与连通性问题，时间复杂度为 <code>O(V + E)</code>。</p>
+          <h3>深度优先搜索</h3>
+          <p>DFS 使用递归或栈，沿一条路径尽可能深入，再回溯寻找其他分支。拓扑排序、环检测和连通分量都离不开它。</p>
+          <h3>我的理解</h3>
+          <p>BFS 像是在地图上不断扩大搜索半径，DFS 则像走迷宫：一条路走到底，不通就退回来。记住这个直觉，比死记模板更有用。</p>
+          <a class="article-back" href="#top">返回顶部 ↑</a>
         </article>
 
         <article class="article reveal" id="study-method">
-          <aside class="article-side"><span>学习笔记</span><time datetime="2026-06-24">2026.06.24</time><br />6 分钟阅读</aside>
-          <div class="article-body">
-            <h2>我的计算机专业课程学习方法</h2>
-            <p>计算机课程常常同时包含概念、数学和编程。只听懂一遍远远不够，我更习惯把学习拆成三个环节。</p>
-            <h3>先建立知识地图</h3>
-            <p>开始一章之前先浏览目录，弄清楚核心问题、关键概念以及它们之间的联系，再进入细节。</p>
-            <h3>用代码验证理解</h3>
-            <p>算法和系统知识只有真正运行起来，才会暴露理解中的空白。尽量自己写一个最小实现，并为边界情况准备测试。</p>
-            <h3>通过输出整理</h3>
-            <p>课程结束后写一篇短笔记：它解决什么问题、如何工作、容易错在哪里。能够清楚解释，才算真正掌握。</p>
-            <a class="article-back" href="#top">返回顶部 ↑</a>
-          </div>
+          <div class="article-tag"><span>学习笔记</span><time datetime="2026-06-24">2026.06.24</time></div>
+          <h2>我的计算机专业课程学习方法</h2>
+          <p>计算机课程常常同时包含概念、数学和编程。只听懂一遍远远不够，我更习惯把学习拆成三个环节。</p>
+          <h3>先建立知识地图</h3>
+          <p>开始一章之前先浏览目录，弄清楚核心问题、关键概念以及它们之间的联系，再进入细节。</p>
+          <h3>用代码验证理解</h3>
+          <p>算法和系统知识只有真正运行起来，才会暴露理解中的空白。尽量自己写一个最小实现，并为边界情况准备测试。</p>
+          <h3>通过输出整理</h3>
+          <p>课程结束后写一篇短笔记：它解决什么问题、如何工作、容易错在哪里。能够清楚解释，才算真正掌握。</p>
+          <a class="article-back" href="#top">返回顶部 ↑</a>
         </article>
 
         <article class="article reveal" id="nankai-life">
-          <aside class="article-side"><span>校园生活</span><time datetime="2026-05-10">2026.05.10</time><br />5 分钟阅读</aside>
-          <div class="article-body">
-            <h2>在南开园学习与生活的这一年</h2>
-            <p>大学生活不只由课程表组成。图书馆里专注的下午、和同学讨论问题的晚上，以及校园中不断变化的四季，共同构成了成长。</p>
-            <h3>保持自己的节奏</h3>
-            <p>面对很多可能性，最重要的是知道自己为什么出发。不必追赶所有机会，但要认真对待每一次主动选择。</p>
-            <h3>留下真实的记录</h3>
-            <p>写博客并不是为了给出标准答案，而是保留当下的理解。未来回头看时，也能看见自己走过的路。</p>
-            <a class="article-back" href="#top">返回顶部 ↑</a>
-          </div>
+          <div class="article-tag"><span>校园生活</span><time datetime="2026-05-10">2026.05.10</time></div>
+          <h2>在南开园学习与生活的这一年</h2>
+          <p>大学生活不只由课程表组成。图书馆里专注的下午、和同学讨论问题的晚上，以及校园中不断变化的四季，共同构成了成长。</p>
+          <h3>保持自己的节奏</h3>
+          <p>面对很多可能性，最重要的是知道自己为什么出发。不必追赶所有机会，但要认真对待每一次主动选择。</p>
+          <h3>留下真实的记录</h3>
+          <p>写博客并不是为了给出标准答案，而是保留当下的理解。未来回头看时，也能看见自己走过的路。</p>
+          <a class="article-back" href="#top">返回顶部 ↑</a>
         </article>
       </div>
     </main>
 
-    <footer class="contact-section">
-      <div class="container contact-inner">
-        <div class="contact-footer"><div class="socials"><a href="index.html">个人主页 ←</a><a href="https://github.com/LoveGump" target="_blank" rel="noreferrer">GitHub ↗</a></div><p>© <span id="year"></span> Jiaquan Fu · Blog</p></div>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="foot-links">
+          <a href="index.html">主页</a>
+          <a href="https://github.com/LoveGump" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="mailto:jiaquan0122@gmail.com">Email</a>
+        </div>
+        <p>© <span id="year"></span> Jiaquan Fu · Blog</p>
       </div>
     </footer>
   </body>
