@@ -136,7 +136,9 @@ button { color: inherit; font: inherit; }
 .timer-dot { position: absolute; width: 12px; height: 12px; top: 19%; border-radius: 50%; background: #efb657; box-shadow: 0 0 18px #efb657; }
 .project-meta { display: flex; align-items: center; justify-content: space-between; padding-top: 20px; }
 .project-meta h3 { margin: 0 0 4px; font-family: Georgia, serif; font-size: 26px; font-weight: 400; }
+.repo-lang { display: inline-block; margin-left: 8px; padding: 2px 9px; border: 1px solid var(--line); border-radius: 999px; font-family: var(--font-sans); font-size: 11px; font-weight: 600; letter-spacing: .04em; color: var(--accent); vertical-align: middle; }
 .project-meta p { margin: 0; color: var(--muted); font-size: 13px; }
+.work-more { margin-top: 48px; text-align: center; }
 .round-arrow { display: grid; width: 43px; aspect-ratio: 1; place-items: center; border: 1px solid var(--line); border-radius: 50%; transition: color .2s, background .2s, transform .2s; }
 .project-card a:hover .round-arrow { color: #fff; background: var(--accent); border-color: var(--accent); transform: rotate(45deg); }
 
