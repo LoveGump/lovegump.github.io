@@ -153,10 +153,11 @@ h1, h2, h3 { letter-spacing: -.02em; }
 
 /* Blog page */
 .blog-page { padding-top: 120px; }
-.blog-hero { margin-bottom: 48px; }
+.blog-hero { margin-bottom: 40px; text-align: center; }
 .blog-hero .eyebrow { margin: 0 0 12px; color: var(--purple); font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
 .blog-hero h1 { margin: 0 0 10px; font-size: clamp(30px, 5vw, 44px); }
-.blog-hero p { margin: 0; color: var(--muted); max-width: 60ch; }
+.blog-hero p { margin: 0 auto; color: var(--muted); max-width: 52ch; }
+.blog-page .post-list { width: min(680px, calc(100% - 40px)); margin-inline: auto; }
 .article { padding: 30px 0; border-top: 1px solid var(--line); }
 .article-tag { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; color: var(--purple); font-size: 13px; font-weight: 600; }
 .article-tag time { color: var(--muted); font-weight: 500; }
