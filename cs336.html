@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Stanford CS336: Language Modeling from Scratch 学习笔记专题，记录语言模型训练、系统与实现细节。" />
+    <meta name="theme-color" content="#f7f5f0" />
+    <title>CS336 学习笔记 · LoveGump</title>
+    <link rel="icon" href="photo/littlepic.jpg" type="image/jpeg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <header class="site-header scrolled" id="top">
+      <nav class="nav container" aria-label="专题导航">
+        <a class="logo" href="index.html">Jiaquan Fu</a>
+        <div class="nav-links" id="nav-links">
+          <a href="index.html#profile">简介</a>
+          <a href="index.html#projects">Projects</a>
+          <a href="index.html#resume">Education &amp; Experience</a>
+          <a href="blog.html">Posts &amp; Notes</a>
+        </div>
+        <button class="icon-button theme-toggle" type="button" aria-label="切换深浅色主题" title="切换主题">
+          <span class="sun" aria-hidden="true">☀</span>
+          <span class="moon" aria-hidden="true">☾</span>
+        </button>
+        <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="打开菜单">
+          <span></span><span></span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="blog-page topic-page" id="main">
+      <section class="container topic-hero reveal">
+        <a class="post-back-link" href="blog.html">← 返回 Posts &amp; Notes</a>
+        <p class="eyebrow">Study Series · 持续更新</p>
+        <h1>CS336 学习笔记</h1>
+        <p class="topic-lead">Stanford CS336: Language Modeling from Scratch</p>
+        <p>从模型实现出发，系统整理语言模型的训练原理、资源核算、数据处理与系统优化。</p>
+        <div class="topic-facts" aria-label="专题信息">
+          <span>Stanford CS336</span>
+          <span>Language Modeling</span>
+          <span>1 篇笔记</span>
+        </div>
+      </section>
+
+      <section class="container topic-notes" aria-labelledby="course-notes-title">
+        <div class="topic-section-head reveal">
+          <p class="section-label">Course Notes</p>
+          <h2 id="course-notes-title">课程笔记</h2>
+        </div>
+        <ul class="post-list">
+          <li class="reveal"><a href="posts/lecture2-pytorch.html">
+            <div class="post-meta"><span>Lecture 2</span><time datetime="2026-07-29">2026.07.29</time></div>
+            <div class="post-summary">
+              <h3>PyTorch 与资源核算</h3>
+              <p>Tensor、Autograd、显存、FLOPs、Roofline 与完整训练循环。</p>
+            </div>
+          </a></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="foot-links">
+          <a href="index.html">主页</a>
+          <a href="blog.html">Posts &amp; Notes</a>
+          <a href="https://github.com/LoveGump" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+        <p>© <span id="year"></span> Jiaquan Fu · CS336 Notes</p>
+      </div>
+    </footer>
+  </body>
+</html>

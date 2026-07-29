@@ -5,20 +5,32 @@ const menuToggle = document.querySelector('.menu-toggle');
 const navLinks = document.querySelector('.nav-links');
 
 // Theme
-const savedTheme = localStorage.getItem('theme');
+let savedTheme = null;
+try {
+  savedTheme = localStorage.getItem('theme');
+} catch (_) {
+  // Some browsers restrict localStorage for pages opened directly with file://.
+}
 const preferredDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-if (savedTheme === 'dark' || (!savedTheme && preferredDark)) {
+const isLocalFile = window.location.protocol === 'file:';
+if (!isLocalFile && (savedTheme === 'dark' || (!savedTheme && preferredDark))) {
   root.dataset.theme = 'dark';
 }
-themeToggle.addEventListener('click', () => {
-  const isDark = root.dataset.theme === 'dark';
-  if (isDark) delete root.dataset.theme;
-  else root.dataset.theme = 'dark';
-  localStorage.setItem('theme', isDark ? 'light' : 'dark');
-});
+if (themeToggle) {
+  themeToggle.addEventListener('click', () => {
+    const isDark = root.dataset.theme === 'dark';
+    if (isDark) delete root.dataset.theme;
+    else root.dataset.theme = 'dark';
+    try {
+      localStorage.setItem('theme', isDark ? 'light' : 'dark');
+    } catch (_) {
+      // Theme switching still works for this page even if it cannot be persisted.
+    }
+  });
+}
 
 // Mobile menu
-if (menuToggle) {
+if (menuToggle && navLinks) {
   menuToggle.addEventListener('click', () => {
     const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
     menuToggle.setAttribute('aria-expanded', String(!isOpen));
@@ -35,19 +47,25 @@ if (menuToggle) {
 }
 
 // Header shadow on scroll
-window.addEventListener('scroll', () => {
-  header.classList.toggle('scrolled', window.scrollY > 18);
-}, { passive: true });
+if (header) {
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 18);
+  }, { passive: true });
+}
 
 // Reveal on scroll
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      revealObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12 });
-document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+if ('IntersectionObserver' in window) {
+  root.classList.add('reveal-ready');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.01 });
+  document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+}
 
-document.querySelector('#year').textContent = new Date().getFullYear();
+const year = document.querySelector('#year');
+if (year) year.textContent = new Date().getFullYear();

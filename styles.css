@@ -134,6 +134,8 @@ h1, h2, h3 { letter-spacing: -.02em; }
 .post-meta span { color: var(--purple); font-size: 12px; font-weight: 600; }
 .post-meta time { color: var(--muted); font-size: 12px; }
 .post-list h3 { margin: 0; font-size: 17px; font-weight: 600; }
+.post-summary { min-width: 0; }
+.post-summary p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
 
 /* Footer */
 .site-footer { margin-top: 80px; padding: 40px 0; border-top: 1px solid var(--line); }
@@ -143,11 +145,12 @@ h1, h2, h3 { letter-spacing: -.02em; }
 .foot-links a:hover { color: var(--purple); }
 .site-footer p { margin: 0; color: var(--muted); font-size: 13px; }
 
-/* Reveal animation */
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
-.reveal.visible { opacity: 1; transform: none; }
+/* Reveal animation: content stays visible when JavaScript is unavailable or fails. */
+.reveal { opacity: 1; transform: none; }
+.reveal-ready .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.reveal-ready .reveal.visible { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
+  .reveal-ready .reveal { opacity: 1; transform: none; transition: none; }
   html { scroll-behavior: auto; }
 }
 
@@ -158,6 +161,34 @@ h1, h2, h3 { letter-spacing: -.02em; }
 .blog-hero h1 { margin: 0 0 10px; font-size: clamp(30px, 5vw, 44px); }
 .blog-hero p { margin: 0 auto; color: var(--muted); max-width: 52ch; }
 .blog-page .post-list { width: min(680px, calc(100% - 40px)); margin-inline: auto; }
+.section-label { margin: 0 0 12px; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.topic-feature { width: min(680px, calc(100% - 40px)); margin-bottom: 38px; }
+.topic-card {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding: 26px 28px; background: var(--paper); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+  transition: transform .2s, border-color .2s;
+}
+.topic-card:hover { transform: translateY(-3px); border-color: var(--purple); }
+.topic-card h2 { margin: 8px 0 4px; font-size: 22px; }
+.topic-card p { margin: 0; color: var(--muted); font-size: 14px; }
+.topic-status { display: inline-block; color: var(--purple); font-size: 12px; font-weight: 700; }
+.topic-arrow { flex: none; font-size: 24px; transition: transform .2s; }
+.topic-card:hover .topic-arrow { transform: translateX(4px); }
+.blog-archive-label { width: min(680px, calc(100% - 40px)); margin: 0 auto 12px; }
+.topic-page { padding-top: 120px; }
+.topic-hero { width: min(760px, calc(100% - 40px)); padding: 24px 0 44px; text-align: left; }
+.topic-hero .eyebrow { margin: 0 0 12px; color: var(--purple); font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.topic-hero h1 { margin: 0 0 8px; font-size: clamp(34px, 6vw, 52px); }
+.topic-hero > p:not(.eyebrow):not(.topic-lead) { max-width: 62ch; margin: 0; color: var(--muted); }
+.topic-hero .topic-lead { margin: 0 0 18px; color: var(--ink); font-size: 18px; font-weight: 600; }
+.topic-facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.topic-facts span { padding: 5px 11px; background: var(--purple-tint); border-radius: 999px; color: var(--purple); font-size: 12px; font-weight: 600; }
+.topic-notes { width: min(760px, calc(100% - 40px)); }
+.topic-notes .post-list { width: 100%; }
+.topic-section-head { margin-bottom: 12px; }
+.topic-section-head .section-label { margin-bottom: 4px; }
+.topic-section-head h2 { margin: 0; font-size: 24px; }
 .article { padding: 30px 0; border-top: 1px solid var(--line); }
 .article-tag { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; color: var(--purple); font-size: 13px; font-weight: 600; }
 .article-tag time { color: var(--muted); font-weight: 500; }
@@ -169,17 +200,34 @@ h1, h2, h3 { letter-spacing: -.02em; }
 
 /* Single post page */
 .post { max-width: 720px; }
+.post.long-form { max-width: 820px; }
 .post-back-link { display: inline-block; margin-bottom: 24px; font-size: 14px; font-weight: 600; color: var(--muted); transition: color .2s; }
 .post-back-link:hover { color: var(--purple); }
 .post .article-tag { margin-bottom: 14px; }
 .post h1 { margin: 0 0 20px; font-size: clamp(28px, 5vw, 40px); line-height: 1.2; }
 .post h2 { margin: 30px 0 8px; font-size: 20px; }
+.post h3 { margin: 24px 0 8px; font-size: 17px; }
+.post h4 { margin: 20px 0 8px; font-size: 15px; color: var(--purple); }
 .post p { margin: 0 0 12px; color: var(--muted); font-size: 16px; line-height: 1.75; }
 .post code { padding: 2px 6px; background: var(--purple-tint); border-radius: 6px; color: var(--ink); font-size: .9em; }
+.post pre {
+  margin: 16px 0; padding: 16px 18px; overflow-x: auto;
+  border: 1px solid var(--line); border-radius: 10px;
+  background: var(--paper-2); color: var(--ink); line-height: 1.55;
+}
+.post pre code { padding: 0; background: none; border-radius: 0; color: inherit; font-size: 13px; }
 .post a { color: var(--purple); text-decoration: underline; text-underline-offset: 2px; }
 .post strong { color: var(--ink); font-weight: 600; }
 .post ul, .post ol { margin: 0 0 12px; padding-left: 22px; color: var(--muted); font-size: 16px; line-height: 1.75; }
 .post li { margin: 0 0 6px; }
+.post table {
+  display: block; width: max-content; max-width: 100%; margin: 18px 0;
+  overflow-x: auto; border-collapse: collapse; color: var(--muted); font-size: 14px;
+}
+.post th, .post td { padding: 9px 12px; border: 1px solid var(--line); text-align: left; }
+.post th { background: var(--purple-tint); color: var(--ink); font-weight: 600; }
+.post hr { margin: 32px 0; border: 0; border-top: 1px solid var(--line); }
+.post .math.display { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
 .post blockquote {
   margin: 20px 0; padding: 14px 20px;
   border-left: 3px solid var(--purple);
@@ -210,4 +258,8 @@ h1, h2, h3 { letter-spacing: -.02em; }
   .profile-bio { margin-inline: auto; }
   .resume-grid { grid-template-columns: 1fr; gap: 24px; }
   .card-grid { grid-template-columns: 1fr; }
+  .topic-card { padding: 22px; }
+  .topic-card h2 { font-size: 20px; }
+  .topic-arrow { display: none; }
+  .post-summary p { line-height: 1.5; }
 }
