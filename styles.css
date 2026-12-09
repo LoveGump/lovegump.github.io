@@ -122,6 +122,15 @@ h1, h2, h3 { letter-spacing: -.02em; }
 .timeline h3 { margin: 0 0 6px; font-size: 16px; }
 .timeline p { margin: 0; color: var(--muted); font-size: 14px; }
 
+.honors { list-style: none; margin: 0; padding: 0; }
+.honors > li { display: grid; grid-template-columns: 52px 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+.honors > li:first-child { border-top: none; padding-top: 4px; }
+.honor-year { color: var(--purple); font-weight: 700; font-size: 13px; line-height: 1.75; font-variant-numeric: tabular-nums; }
+.honors ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.honors ul li { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; font-size: 14.5px; line-height: 1.6; }
+.honors b { font-weight: 600; }
+.honors small { color: var(--muted); font-size: 12.5px; }
+
 /* Posts */
 .post-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .post-list li a {
