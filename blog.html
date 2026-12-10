@@ -9,21 +9,21 @@
     <link rel="icon" href="photo/littlepic.jpg" type="image/jpeg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
     <script src="script.js" defer></script>
   </head>
-  <body>
+  <body id="top">
     <a class="skip-link" href="#main">跳到主要内容</a>
 
-    <header class="site-header scrolled" id="top">
+    <header class="site-header scrolled is-pinned">
       <nav class="nav container" aria-label="博客导航">
         <a class="logo" href="index.html">Jiaquan Fu</a>
         <div class="nav-links" id="nav-links">
           <a href="index.html#profile">简介</a>
           <a href="index.html#projects">Projects</a>
-          <a href="index.html#resume">Education &amp; Experience</a>
-          <a href="index.html">主页</a>
+          <a href="index.html#resume">Education</a>
+          <a class="is-active" href="blog.html" aria-current="page">Blog</a>
         </div>
         <button class="icon-button theme-toggle" type="button" aria-label="切换深浅色主题" title="切换主题">
           <span class="sun" aria-hidden="true">☀</span>
@@ -46,7 +46,7 @@
         <p class="section-label" id="topics-title">专题</p>
         <a class="topic-card" href="cs336.html">
           <div>
-            <span class="topic-status">持续更新</span>
+            <span class="topic-status">Study Series · 持续更新</span>
             <h2>CS336 学习笔记</h2>
             <p>Stanford CS336 · Language Modeling from Scratch</p>
           </div>
@@ -58,23 +58,43 @@
       <ul class="post-list container">
         <li class="reveal"><a href="posts/lecture2-pytorch.html">
           <div class="post-meta"><span>CS336</span><time datetime="2026-07-29">2026.07.29</time></div>
-          <h3>Lecture 2：PyTorch 与资源核算</h3>
+          <div class="post-summary">
+            <h3>Lecture 2：PyTorch 与资源核算</h3>
+            <p>Tensor、Autograd、显存、FLOPs、Roofline 与完整训练循环。</p>
+          </div>
+          <span class="post-arrow" aria-hidden="true">→</span>
         </a></li>
         <li class="reveal"><a href="posts/ai-tools-register.html">
           <div class="post-meta"><span>AI 工具</span><time datetime="2026-07-22">2026.07.22</time></div>
-          <h3>大学生 AI 工具手把手指南：从注册 GPT/Claude 说起</h3>
+          <div class="post-summary">
+            <h3>大学生 AI 工具手把手指南：从注册 GPT/Claude 说起</h3>
+            <p>从邮箱与纯净网络环境准备开始，详解 ChatGPT 与 Claude 的注册流程及常见风控排查。</p>
+          </div>
+          <span class="post-arrow" aria-hidden="true">→</span>
         </a></li>
         <li class="reveal"><a href="posts/bfs-dfs.html">
           <div class="post-meta"><span>数据结构</span><time datetime="2026-07-18">2026.07.18</time></div>
-          <h3>从零理解图的遍历：BFS 与 DFS</h3>
+          <div class="post-summary">
+            <h3>从零理解图的遍历：BFS 与 DFS</h3>
+            <p>对比队列与栈两种访问策略，梳理广度优先与深度优先搜索的适用场景。</p>
+          </div>
+          <span class="post-arrow" aria-hidden="true">→</span>
         </a></li>
         <li class="reveal"><a href="posts/study-method.html">
           <div class="post-meta"><span>学习笔记</span><time datetime="2026-06-24">2026.06.24</time></div>
-          <h3>我的计算机专业课程学习方法</h3>
+          <div class="post-summary">
+            <h3>我的计算机专业课程学习方法</h3>
+            <p>从知识地图、最小代码验证到输出总结，如何学透硬核系统与算法课程。</p>
+          </div>
+          <span class="post-arrow" aria-hidden="true">→</span>
         </a></li>
         <li class="reveal"><a href="posts/nankai-life.html">
           <div class="post-meta"><span>校园生活</span><time datetime="2026-05-10">2026.05.10</time></div>
-          <h3>在南开园学习与生活的这一年</h3>
+          <div class="post-summary">
+            <h3>在南开园学习与生活的这一年</h3>
+            <p>关于大学节奏、主动选择与保留真实记录的校园随笔。</p>
+          </div>
+          <span class="post-arrow" aria-hidden="true">→</span>
         </a></li>
       </ul>
     </main>

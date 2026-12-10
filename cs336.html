@@ -9,21 +9,21 @@
     <link rel="icon" href="photo/littlepic.jpg" type="image/jpeg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
     <script src="script.js" defer></script>
   </head>
-  <body>
+  <body id="top">
     <a class="skip-link" href="#main">跳到主要内容</a>
 
-    <header class="site-header scrolled" id="top">
+    <header class="site-header scrolled is-pinned">
       <nav class="nav container" aria-label="专题导航">
         <a class="logo" href="index.html">Jiaquan Fu</a>
         <div class="nav-links" id="nav-links">
           <a href="index.html#profile">简介</a>
           <a href="index.html#projects">Projects</a>
-          <a href="index.html#resume">Education &amp; Experience</a>
-          <a href="blog.html">Posts &amp; Notes</a>
+          <a href="index.html#resume">Education</a>
+          <a class="is-active" href="blog.html">Blog</a>
         </div>
         <button class="icon-button theme-toggle" type="button" aria-label="切换深浅色主题" title="切换主题">
           <span class="sun" aria-hidden="true">☀</span>
@@ -61,6 +61,7 @@
               <h3>PyTorch 与资源核算</h3>
               <p>Tensor、Autograd、显存、FLOPs、Roofline 与完整训练循环。</p>
             </div>
+            <span class="post-arrow" aria-hidden="true">→</span>
           </a></li>
         </ul>
       </section>

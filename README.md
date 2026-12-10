@@ -1,39 +1,29 @@
-# Lovegump 的个人主页与博客
+# Jiaquan Fu (LoveGump) 的个人主页与博客
 
-一个为南开大学计算机科学与技术专业学生设计的响应式个人主页与博客，可直接部署到 GitHub Pages，无需安装依赖或执行构建命令。
+一个为南开大学计算机科学与技术专业学生设计的响应式个人主页与静态博客，可直接部署到 GitHub Pages，无需安装依赖或执行构建命令。
 
 ## 本地预览
 
 直接用浏览器打开 `index.html`，或在当前目录运行：
 
-```powershell
-python -m http.server 8000
+```bash
+python3 -m http.server 8000
 ```
 
 然后访问 `http://localhost:8000`。
 
-## 修改个人资料
+## 页面结构
 
-主要资料都在 `index.html` 中，可以直接搜索并替换：
-
-- `Lovegump`：姓名或个人品牌名
-- `hello@example.com`：联系邮箱
-- GitHub 链接：替换为你的 GitHub 主页
-- “项目实践”中的示例项目：替换为你的课程或个人项目
-- 技能标签和专业课程：按照你的实际情况增删
-
-## 更新博客
-
-博客文章集中在 `blog.html` 中。复制一个 `<article class="article">` 区块即可新增文章，再在首页“个人博客”区域添加对应入口。
-
-配色、字号和布局集中在 `styles.css`；主题切换、菜单、动效和项目筛选集中在 `script.js`。
+- `index.html`：个人主页（开放式 Hero 简介、Featured + 三栏 Projects、Education & Honors、Posts & Notes）
+- `blog.html`：全部文章与专题归档
+- `cs336.html`：Stanford CS336 学习笔记专题页
+- `posts/`：独立文章页及配图资源
+- `styles.css` / `script.js`：全站配色变量、排版样式、深浅色主题切换与交互动效
 
 ## 已包含
 
 - 桌面端与移动端响应式布局
-- 深色 / 浅色主题及本地记忆
+- 深色 / 浅色主题切换及本地记忆（联动 `theme-color`）
 - 移动端导航菜单
-- 滚动出现动效
-- 项目分类筛选
-- 个人博客归档与文章阅读页
-- 无障碍与减少动态效果适配
+- 滚动出现动效与 `prefers-reduced-motion` 无障碍适配
+- 专题页面、博客归档与支持 MathJax 的技术文章阅读页
